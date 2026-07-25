@@ -1,0 +1,144 @@
+{
+  "run_id": "v2_20260421_232535",
+  "model_version": "base_score_v2",
+  "feature_set_version": "v2",
+  "input_data_dir": "/Users/amanoni/Desktop/BOSSONFLProg/outputs/draft_analytics_v2_20260420",
+  "artifact_dir": "/Users/amanoni/Desktop/BOSSONFLProg/artifacts/v2_20260421_232535",
+  "raw_player_count": 200,
+  "excluded_player_count": 1,
+  "excluded_players": [
+    {
+      "v2_player_id": "brett_thorson_p_georgia",
+      "player_name": "Brett Thorson",
+      "position": "P",
+      "reason": "Position 'P' is not in schema POSITION_VALUES; excluded from scoring."
+    }
+  ],
+  "canonical_player_count": 199,
+  "analytics_input_count": 199,
+  "skipped_analytics_count": 1,
+  "scored_row_count": 199,
+  "final_board_row_count": 199,
+  "row_validation_error_count": 0,
+  "acceptance_failure_count": 1,
+  "is_promotable": false,
+  "acceptance_failures": [
+    {
+      "code": "anchor_variance_dominance",
+      "message": "anchor_score dominates score variance."
+    }
+  ],
+  "scout_anchor_active": true,
+  "aggregation_run_id_used": "agg_mvp_v2_20260421",
+  "apply_scout_adjustment": false,
+  "scout_anchor_diagnostics": {
+    "nonzero_scout_effect_count": 115,
+    "mean_abs_scout_anchor_delta": 0.42215351086970676,
+    "p95_abs_scout_anchor_delta": 1.2835453669129864,
+    "pct_hitting_delta_cap": 0.0,
+    "by_family": {
+      "DB": {
+        "count": 30,
+        "mean_abs_delta": 0.6307009619794051
+      },
+      "FRONT": {
+        "count": 22,
+        "mean_abs_delta": 0.3749299352716995
+      },
+      "LB": {
+        "count": 13,
+        "mean_abs_delta": 0.6450588734794148
+      },
+      "OL": {
+        "count": 0,
+        "mean_abs_delta": 0.0
+      },
+      "QB": {
+        "count": 7,
+        "mean_abs_delta": 1.3951130656460624
+      },
+      "SKILL": {
+        "count": 30,
+        "mean_abs_delta": 0.29706587795549205
+      },
+      "TE": {
+        "count": 13,
+        "mean_abs_delta": 0.6207821401544916
+      }
+    },
+    "by_coverage_status": {
+      "unscouted": {
+        "count": 84
+      },
+      "partially_scouted": {
+        "count": 115
+      },
+      "scouted": {
+        "count": 0
+      }
+    },
+    "by_confidence_bucket": {
+      "low": 0,
+      "medium": 115,
+      "high": 0
+    }
+  },
+  "score_distribution": {
+    "count": 199,
+    "min": 29.017536250000006,
+    "max": 82.46124513168826,
+    "mean": 47.68026632967677,
+    "stddev": 9.510208919198844
+  },
+  "family_counts": {
+    "FRONT": 41,
+    "DB": 37,
+    "SKILL": 43,
+    "QB": 7,
+    "LB": 17,
+    "OL": 35,
+    "TE": 19
+  },
+  "position_counts": {
+    "EDGE": 24,
+    "CB": 23,
+    "RB": 13,
+    "QB": 7,
+    "WR": 30,
+    "S": 14,
+    "LB": 17,
+    "OT": 18,
+    "TE": 19,
+    "DT": 17,
+    "IOL": 17
+  },
+  "completeness_summary": {
+    "min": 0.8375,
+    "max": 1.0,
+    "mean": 0.9991834170854271
+  },
+  "middle_board_spread_metrics": {
+    "model": {
+      "span": 7.568386545269739,
+      "median_adjacent_gap": 0.1257167203133811,
+      "p90_adjacent_gap": 0.30730163678642697
+    },
+    "proxy_baseline": null
+  },
+  "variance_dominance_checks": {
+    "anchor_score_r2": 0.8224531623909723,
+    "anchor_for_blend_r2": 0.8235545119574055,
+    "production_component_r2": 0.2634720850976481,
+    "athleticism_component_r2": 0.09699751202520189,
+    "experience_component_r2": 0.006587853589031809,
+    "position_bonus_r2": null
+  },
+  "correlation_vs_nfl_com_grade_normalized": {
+    "spearman": 0.8766836208928941,
+    "pearson": 0.9111692579291256
+  },
+  "correlation_vs_consensus_rank_proxy_v2": {
+    "spearman": 0.8778909700015227,
+    "pearson": 0.8619407810494002
+  }
+}

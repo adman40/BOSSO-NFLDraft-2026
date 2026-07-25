@@ -1,0 +1,8 @@
+{
+  "new_players": 100,
+  "new_analytics_inputs": 100,
+  "new_scout_reports": 200,
+  "min_base_score": 50.0,
+  "max_base_score": 79.0,
+  "output_dir": "/Users/amanoni/Desktop/BOSSONFLProg/outputs/draft_mvp_extension_20260419"
+}

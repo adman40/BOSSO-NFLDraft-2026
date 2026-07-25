@@ -1,0 +1,114 @@
+{
+  "row_validation_errors": [],
+  "acceptance_failures": [],
+  "movement_counts_are_informational_only": true,
+  "proxy_baseline_definition": "explicit_proxy_baseline_input",
+  "proxy_baseline_supplied": false,
+  "valid_row_count": 199,
+  "invalid_row_count": 0,
+  "total_row_count": 199,
+  "is_promotable": true,
+  "consensus_proxy_usage": {
+    "used_only_in_anchor_score": true
+  },
+  "score_distribution": {
+    "count": 199,
+    "min": 17.91564625,
+    "max": 83.77922,
+    "mean": 48.036790297025036
+  },
+  "family_counts": {
+    "FRONT": 41,
+    "QB": 7,
+    "SKILL": 43,
+    "OL": 35,
+    "DB": 37,
+    "LB": 17,
+    "TE": 19
+  },
+  "position_counts": {
+    "EDGE": 24,
+    "QB": 7,
+    "RB": 13,
+    "OT": 18,
+    "CB": 23,
+    "IOL": 17,
+    "LB": 17,
+    "WR": 30,
+    "S": 14,
+    "DT": 17,
+    "TE": 19
+  },
+  "completeness_summary": {
+    "min": 0.6425,
+    "max": 1.0,
+    "mean": 0.9982035175879398
+  },
+  "shrinkage_summary": {
+    "min": 0.0,
+    "max": 1.1767948419117644,
+    "mean": 0.005913541919154595
+  },
+  "uncertainty_summary": {
+    "min": 0.0,
+    "max": 0.2380358968382353,
+    "mean": 0.001196160285619273
+  },
+  "correlation_vs_nfl_com_grade_normalized": {
+    "spearman": 0.4025874963327146,
+    "pearson": 0.46773849591665945
+  },
+  "correlation_vs_consensus_rank_proxy_v2": {
+    "spearman": 0.40628292980051767,
+    "pearson": 0.4242574830944443
+  },
+  "variance_dominance_checks": {
+    "anchor_score_r2": 0.21161835911578222,
+    "production_component_r2": 0.7152297929238326,
+    "athleticism_component_r2": 0.20255821024372853,
+    "experience_component_r2": 0.13680987065607433,
+    "position_bonus_r2": null
+  },
+  "middle_board_spread_metrics": {
+    "model": {
+      "span": 9.458349428571424,
+      "median_adjacent_gap": 0.15275115355233737,
+      "p90_adjacent_gap": 0.37079999999998137
+    },
+    "proxy_baseline": null
+  },
+  "movement_count_diagnostics": {
+    "vs_nfl_com_grade_normalized": {
+      "moved_5_plus": 182,
+      "moved_10_plus": 171
+    },
+    "vs_consensus_rank_proxy_v2": {
+      "moved_5_plus": 182,
+      "moved_10_plus": 171
+    }
+  },
+  "top_100_representation": {
+    "families": {
+      "DB": 18,
+      "FRONT": 23,
+      "LB": 8,
+      "OL": 18,
+      "QB": 3,
+      "SKILL": 22,
+      "TE": 8
+    },
+    "positions": {
+      "CB": 12,
+      "DT": 10,
+      "EDGE": 13,
+      "IOL": 8,
+      "LB": 8,
+      "OT": 10,
+      "QB": 3,
+      "RB": 6,
+      "S": 6,
+      "TE": 8,
+      "WR": 16
+    }
+  }
+}

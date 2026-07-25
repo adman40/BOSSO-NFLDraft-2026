@@ -1,0 +1,25 @@
+{
+  "player_count": 200,
+  "analytics_count": 200,
+  "position_stats_count": 200,
+  "manifest_count": 998,
+  "unique_player_ids": 200,
+  "positions": [
+    "CB",
+    "DT",
+    "EDGE",
+    "IOL",
+    "LB",
+    "OT",
+    "P",
+    "QB",
+    "RB",
+    "S",
+    "TE",
+    "WR"
+  ],
+  "missing_production_scores": 36,
+  "missing_athleticism_scores": 1,
+  "missing_games_played": 35,
+  "output_dir": "/Users/amanoni/Desktop/BOSSONFLProg/outputs/draft_analytics_v2_20260420"
+}

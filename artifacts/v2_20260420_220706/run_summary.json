@@ -1,0 +1,82 @@
+{
+  "run_id": "v2_20260420_220706",
+  "model_version": "base_score_v2",
+  "feature_set_version": "v2",
+  "input_data_dir": "/Users/amanoni/Desktop/BOSSONFLProg/outputs/draft_analytics_v2_20260420",
+  "artifact_dir": "/Users/amanoni/Desktop/BOSSONFLProg/artifacts/v2_20260420_220706",
+  "raw_player_count": 200,
+  "excluded_player_count": 1,
+  "excluded_players": [
+    {
+      "v2_player_id": "brett_thorson_p_georgia",
+      "player_name": "Brett Thorson",
+      "position": "P",
+      "reason": "Position 'P' is not in schema POSITION_VALUES; excluded from scoring."
+    }
+  ],
+  "canonical_player_count": 199,
+  "analytics_input_count": 199,
+  "skipped_analytics_count": 1,
+  "scored_row_count": 199,
+  "final_board_row_count": 199,
+  "row_validation_error_count": 0,
+  "acceptance_failure_count": 0,
+  "is_promotable": true,
+  "acceptance_failures": [],
+  "score_distribution": {
+    "count": 199,
+    "min": 17.91564625,
+    "max": 83.77922,
+    "mean": 48.036790297025036
+  },
+  "family_counts": {
+    "FRONT": 41,
+    "QB": 7,
+    "SKILL": 43,
+    "OL": 35,
+    "DB": 37,
+    "LB": 17,
+    "TE": 19
+  },
+  "position_counts": {
+    "EDGE": 24,
+    "QB": 7,
+    "RB": 13,
+    "OT": 18,
+    "CB": 23,
+    "IOL": 17,
+    "LB": 17,
+    "WR": 30,
+    "S": 14,
+    "DT": 17,
+    "TE": 19
+  },
+  "completeness_summary": {
+    "min": 0.6425,
+    "max": 1.0,
+    "mean": 0.9982035175879398
+  },
+  "middle_board_spread_metrics": {
+    "model": {
+      "span": 9.458349428571424,
+      "median_adjacent_gap": 0.15275115355233737,
+      "p90_adjacent_gap": 0.37079999999998137
+    },
+    "proxy_baseline": null
+  },
+  "variance_dominance_checks": {
+    "anchor_score_r2": 0.21161835911578222,
+    "production_component_r2": 0.7152297929238326,
+    "athleticism_component_r2": 0.20255821024372853,
+    "experience_component_r2": 0.13680987065607433,
+    "position_bonus_r2": null
+  },
+  "correlation_vs_nfl_com_grade_normalized": {
+    "spearman": 0.4025874963327146,
+    "pearson": 0.46773849591665945
+  },
+  "correlation_vs_consensus_rank_proxy_v2": {
+    "spearman": 0.40628292980051767,
+    "pearson": 0.4242574830944443
+  }
+}
