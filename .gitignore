@@ -1,0 +1,25 @@
+# macOS and editor files
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Generated pipeline runs and local caches
+artifacts/
+frontend/.vercel/
+frontend/assets/players/
+frontend/design-handoff/
+
+# Local environment files
+.env
+.env.*
+!.env.example

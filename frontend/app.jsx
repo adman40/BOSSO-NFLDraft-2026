@@ -24,6 +24,15 @@ function getScoreClass(score) {
   return 'base';
 }
 
+function getProjectionLabel(rank) {
+  if (rank <= 5) return "Blue-Chip Starter";
+  if (rank <= 20) return "Immediate Starter";
+  if (rank <= 50) return "Starting Upside";
+  if (rank <= 75) return "Early Contributor";
+  if (rank <= 90) return "Rotational Contributor";
+  return "Developmental Contributor";
+}
+
 function getScoutLetter(overall) {
   if (overall >= 97) return "A+";
   if (overall >= 93) return "A";
@@ -50,12 +59,19 @@ function RankCell({ rank }) {
 }
 
 function PlayerAvatar({ name, pos, rank, size = 36 }) {
-  const [failed, setFailed] = React.useState(false);
+  const [failedSources, setFailedSources] = React.useState([]);
   const playerImage = PLAYER_IMAGES[name];
   const espnId = playerImage?.espnId || ESPN_IDS[name];
   const grad = POS_GRAD[pos] || ["#1a2535","#64748b"];
   const fontSize = Math.round(size * 0.36);
-  const src = !failed ? playerImage?.localSrc || playerImage?.remoteSrc || (espnId ? `https://a.espncdn.com/i/headshots/college-football/players/full/${espnId}.png` : null) : null;
+  const imageSources = Array.from(new Set([
+    playerImage?.remoteSrc,
+    playerImage?.localSrc,
+    espnId ? `https://a.espncdn.com/i/headshots/college-football/players/full/${espnId}.png` : null,
+  ].filter(Boolean)));
+  const src = imageSources.find(source => !failedSources.includes(source));
+
+  useEffect(() => setFailedSources([]), [name, playerImage?.localSrc, playerImage?.remoteSrc, espnId]);
 
   const avatarStyle = {
     width: size, height: size,
@@ -74,7 +90,7 @@ function PlayerAvatar({ name, pos, rank, size = 36 }) {
         <img
           src={src}
           alt={name}
-          onError={() => setFailed(true)}
+          onError={() => setFailedSources(sources => [...sources, src])}
           style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
         />
       </div>
@@ -181,14 +197,15 @@ function PlayerModal({ player, onClose }) {
   }, [onClose]);
 
   const { name, pos, school, rank, age, finalScore, athletic, posRank, rankDelta,
-          projection, strengths, concerns, summaryA, summaryB, ath, tech, int: intel, overall } = player;
+          strengths, concerns, summaryA, summaryB, ath, tech, int: intel, overall } = player;
 
   const overallColor = overall >= 90 ? '#22c55e' : overall >= 75 ? '#eab308' : '#f97316';
   const scoutLetter = getScoutLetter(overall);
+  const projectionLabel = getProjectionLabel(rank);
 
   return (
     <div className="modal-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className="modal">
+      <div className="modal" role="dialog" aria-modal="true" aria-label={`${name} scouting report`}>
         <div className="modal-header">
           <div style={{flexShrink:0}}>
             <PlayerAvatar name={name} pos={pos} rank={rank} size={72} />
@@ -210,7 +227,7 @@ function PlayerModal({ player, onClose }) {
             <div className="modal-rank-big">#{rank}</div>
             <div className="modal-rank-label">2026 DRAFT</div>
           </div>
-          <button className="modal-close" onClick={onClose}>✕</button>
+          <button className="modal-close" onClick={onClose} aria-label="Close report">✕</button>
         </div>
 
         <div className="modal-body">
@@ -251,7 +268,7 @@ function PlayerModal({ player, onClose }) {
             <div className="modal-section-title">Role Projection</div>
             <div className="modal-proj-card">
               <div className="modal-proj-label">NFL PROJECTION</div>
-              <div className="modal-proj-val">{projection}</div>
+              <div className="modal-proj-val">{projectionLabel}</div>
             </div>
           </div>
 
@@ -279,7 +296,7 @@ function PlayerModal({ player, onClose }) {
           {/* Scout Reports */}
           <div className="modal-section full">
             <div className="modal-section-title">Scout Reports</div>
-            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10}}>
+            <div className="report-summaries">
               <div className="summary-card">
                 <div className="summary-scout-tag">Scout Report A</div>
                 <div className="summary-text">{summaryA}</div>
@@ -300,15 +317,16 @@ function PlayerModal({ player, onClose }) {
 function DetailPanel({ player, onClose, onExpand }) {
   if (!player) return null;
   const { name, pos, school, rank, age, finalScore, athletic, posRank, rankDelta,
-          projection, strengths, concerns, summaryA, summaryB, ath, tech, int: intel, overall } = player;
+          strengths, concerns, summaryA, summaryB, ath, tech, int: intel, overall } = player;
   const scoutLetter = getScoutLetter(overall);
+  const projectionLabel = getProjectionLabel(rank);
 
   return (
     <div className="detail-panel">
       <div className="panel-header">
         <div className="panel-actions">
           <button className="panel-expand" onClick={onExpand}>Open Full Report</button>
-          <button className="panel-close" onClick={onClose}>✕</button>
+          <button className="panel-close" onClick={onClose} aria-label="Close player details">✕</button>
         </div>
         <div className="panel-player-name">{name}</div>
         <div className="panel-meta">
@@ -346,7 +364,7 @@ function DetailPanel({ player, onClose, onExpand }) {
           <div className="panel-section-title">Role Projection</div>
           <div className="modal-proj-card" style={{marginTop:4}}>
             <div className="modal-proj-label">NFL PROJECTION</div>
-            <div className="modal-proj-val">{projection}</div>
+            <div className="modal-proj-val">{projectionLabel}</div>
           </div>
         </div>
 
@@ -488,7 +506,11 @@ function App() {
   const avatarSize = tweaks.rowDensity === 'compact' ? 28 : tweaks.rowDensity === 'spacious' ? 44 : 36;
 
   const SortTh = ({ col, cls, children }) => (
-    <th className={`${cls || ''} ${sortCol === col ? 'sorted' : ''}`} onClick={() => handleSort(col)}>
+    <th
+      className={`${cls || ''} ${sortCol === col ? 'sorted' : ''}`}
+      onClick={() => handleSort(col)}
+      aria-sort={sortCol === col ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+    >
       {children}{sortCol === col ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
     </th>
   );
@@ -515,6 +537,7 @@ function App() {
                   <button
                     className={`filter-pill ${activeFilter === f ? 'active' : ''}`}
                     onClick={() => setActiveFilter(f)}
+                    aria-pressed={activeFilter === f}
                   >{f}</button>
                 </React.Fragment>
               ))}
@@ -524,11 +547,13 @@ function App() {
                 <svg className="search-icon" width="14" height="14" fill="none" stroke="#5a7499" strokeWidth="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
                 <input
                   className="search-input"
+                  aria-label="Search prospects"
                   placeholder="Search player, school, position…"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                 />
               </div>
+              <span className="result-count" aria-live="polite">{filtered.length} prospects</span>
             </div>
           </div>
 
@@ -563,6 +588,14 @@ function App() {
                       key={p.rank}
                       className={`player-row ${isSelected ? 'selected' : ''}`}
                       onClick={() => handleRowClick(p)}
+                      onKeyDown={event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          handleRowClick(p);
+                        }
+                      }}
+                      tabIndex={0}
+                      aria-label={`Open report for ${p.name}`}
                     >
                         <td className="col-rank" style={{padding: rowPad}}>
                           <RankCell rank={p.rank} />
@@ -585,7 +618,7 @@ function App() {
                           <span className="score-val mid">{getScoutLetter(p.overall)}</span>
                         </td>
                         <td style={{padding: rowPad}}>
-                          <span className="proj-text">{p.projection}</span>
+                          <span className="proj-text">{getProjectionLabel(p.rank)}</span>
                         </td>
                       </tr>
                   );

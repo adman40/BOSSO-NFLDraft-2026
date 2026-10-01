@@ -11,6 +11,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body,#root{height:100%;overflow:hidden;background:radial-gradient(circle at top left,#112238 0%,#080c14 38%,#04060b 100%);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px}
+:focus-visible{outline:2px solid #fb923c;outline-offset:2px}
 
 ::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -75,6 +76,7 @@ html,body,#root{height:100%;overflow:hidden;background:radial-gradient(circle at
 .player-row{cursor:pointer;border-bottom:1px solid #0a1422;transition:background 0.1s}
 .player-row:hover{background:#0f1d30}
 .player-row.selected{background:#2c0e04;border-left:2px solid #9a3412}
+.player-row:focus-visible{outline:2px solid #fb923c;outline-offset:-2px}
 .player-row td{padding:11px 12px;vertical-align:middle;font-size:13px;color:#b8cce0}
 .player-row td.col-rank{text-align:center}
 .player-row td.col-age{text-align:center}
@@ -173,6 +175,7 @@ html,body,#root{height:100%;overflow:hidden;background:radial-gradient(circle at
 .summary-card{background:#0a1220;border:1px solid #0e1a2b;border-radius:8px;padding:12px}
 .summary-scout-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;color:#9a3412;margin-bottom:5px;text-transform:uppercase}
 .summary-text{font-size:12px;color:#6a8aaa;line-height:1.55;font-style:italic}
+.report-summaries{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 /* CONFIDENCE ROW */
 .confidence-row{display:flex;align-items:center;gap:10px}
@@ -272,4 +275,5 @@ html,body,#root{height:100%;overflow:hidden;background:radial-gradient(circle at
   .modal-body{grid-template-columns:1fr;padding:16px}
   .modal-score-grid{grid-template-columns:repeat(2,1fr)}
   .season-stats-grid{grid-template-columns:repeat(2,1fr)}
+  .report-summaries{grid-template-columns:1fr}
 }
